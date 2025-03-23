@@ -1,0 +1,126 @@
+CREATE TABLE `order_items` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `order_id` bigint NOT NULL,
+  `product_id` bigint DEFAULT NULL,
+  `item_sku` varchar(255) DEFAULT NULL,
+  `quantity` int DEFAULT NULL,
+  `price` decimal(10,2) DEFAULT NULL,
+  `shipment_cost` decimal(10,2) DEFAULT NULL,
+  `sku_details` json DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `order_id` (`order_id`),
+  CONSTRAINT `order_items_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3224 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `order_status` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `alias` varchar(100) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `description` text,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uc_order_status` (`alias`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+INSERT INTO order_status (id, alias, name, description) VALUES (1, 'pending', 'Pending', 'Pedido pendente');
+
+CREATE TABLE `orders` (
+  `id` bigint NOT NULL,
+  `number` bigint NOT NULL,
+  `cart_token` varchar(255) DEFAULT NULL,
+  `marketplace_order_number` varchar(255) DEFAULT NULL,
+  `public_url` text,
+  `status_id` int DEFAULT NULL,
+  `authorized` tinyint(1) DEFAULT NULL,
+  `value_products` decimal(10,2) DEFAULT NULL,
+  `value_discount` decimal(10,2) DEFAULT NULL,
+  `value_shipment` decimal(10,2) DEFAULT NULL,
+  `value_tax` decimal(10,2) DEFAULT NULL,
+  `value_total` decimal(10,2) DEFAULT NULL,
+  `shipment_cost` decimal(10,2) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `customer_id` bigint DEFAULT NULL,
+  `customer_name` varchar(255) DEFAULT NULL,
+  `customer_email` varchar(255) DEFAULT NULL,
+  `shipping_address` text,
+  `shipping_city` varchar(255) DEFAULT NULL,
+  `shipping_state` varchar(2) DEFAULT NULL,
+  `shipping_zip_code` varchar(20) DEFAULT NULL,
+  `ip` varchar(50) DEFAULT NULL,
+  `device` varchar(50) DEFAULT NULL,
+  `platform` varchar(50) DEFAULT NULL,
+  `utm_source` varchar(255) DEFAULT NULL,
+  `utm_campaign` varchar(255) DEFAULT NULL,
+  `utm_medium` varchar(255) DEFAULT NULL,
+  `metadata` json DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `orders_test` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `number` bigint NOT NULL,
+  `status_id` int NOT NULL,
+  `authorized` tinyint(1) NOT NULL,
+  `has_payment` tinyint(1) NOT NULL,
+  `delivered` tinyint(1) NOT NULL,
+  `promocode_id` int NOT NULL,
+  `value_total` decimal(10,2) NOT NULL,
+  `buyer_value_total` decimal(10,2) NOT NULL,
+  `value_products` decimal(10,2) NOT NULL,
+  `value_shipment` decimal(10,2) NOT NULL,
+  `value_tax` decimal(10,2) NOT NULL,
+  `buyer_value_tax` decimal(10,2) NOT NULL,
+  `value_discount` decimal(10,2) NOT NULL,
+  `value_wallet_discount` decimal(10,2) NOT NULL,
+  `track_code` varchar(255) NOT NULL,
+  `track_url` varchar(255) NOT NULL,
+  `days_delivery` int NOT NULL,
+  `date_delivery` bigint DEFAULT NULL,
+  `cart_token` varchar(255) NOT NULL,
+  `ip` varchar(45) NOT NULL,
+  `device` varchar(100) NOT NULL,
+  `public_url` varchar(255) NOT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `customer_id` bigint DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_order_status` (`status_id`),
+  KEY `fk_order_customer` (`customer_id`),
+  CONSTRAINT `fk_order_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`),
+  CONSTRAINT `fk_order_status` FOREIGN KEY (`status_id`) REFERENCES `order_status` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `payments` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `order_id` bigint NOT NULL,
+  `alias` varchar(100) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `icon_url` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_payment_order` (`order_id`),
+  CONSTRAINT `fk_payment_order` FOREIGN KEY (`order_id`) REFERENCES `orders_test` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `products` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `admin_graphql_api_id` varchar(255) DEFAULT NULL,
+  `handle` varchar(255) DEFAULT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `product_type` varchar(100) DEFAULT NULL,
+  `vendor` varchar(255) DEFAULT NULL,
+  `tags` text,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `published_at` datetime DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  `sku` varchar(255) DEFAULT NULL,
+  `stock_group_id` int unsigned DEFAULT NULL,
+  `parent_product_id` bigint DEFAULT NULL,
+  `yampi_product_id` bigint DEFAULT NULL,
+  `yampi_main_product_id` bigint DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_stock_group` (`stock_group_id`),
+  CONSTRAINT `fk_stock_group` FOREIGN KEY (`stock_group_id`) REFERENCES `stock_groups` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=49837453488128 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
