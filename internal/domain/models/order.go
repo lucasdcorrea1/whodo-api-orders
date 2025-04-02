@@ -7,7 +7,7 @@ import (
 type Order struct {
 	ID                  int64   `gorm:"primaryKey;autoIncrement" json:"id"`
 	Number              int64   `json:"number"`
-	StatusID            int     `json:"status_id"` // Define o valor padrão 1
+	StatusID            int     `json:"status_id"`
 	Authorized          bool    `json:"authorized"`
 	HasPayment          bool    `json:"has_payment"`
 	Delivered           bool    `json:"delivered"`
@@ -41,10 +41,9 @@ type Order struct {
 }
 
 func (Order) TableName() string {
-	return "orders" // Substitua por o nome desejado
+	return "orders"
 }
 
-// OrderStatus representa o status de um pedido.
 type OrderStatus struct {
 	ID          int    `gorm:"primaryKey;autoIncrement" json:"id"`
 	Alias       string `json:"alias"`
@@ -53,10 +52,9 @@ type OrderStatus struct {
 }
 
 func (OrderStatus) TableName() string {
-	return "order_status" // Substitua por o nome desejado
+	return "order_status"
 }
 
-// Payment representa um método de pagamento associado a um pedido.
 type Payment struct {
 	ID      int64  `gorm:"primaryKey;autoIncrement"`
 	OrderID int64  `json:"order_id"`
@@ -66,7 +64,7 @@ type Payment struct {
 }
 
 func (Payment) TableName() string {
-	return "payment" // Substitua por o nome desejado
+	return "payment"
 }
 
 type Discount struct {
@@ -77,5 +75,5 @@ type Discount struct {
 }
 
 func (Discount) TableName() string {
-	return "discount" // Substitua por o nome desejado
+	return "discount"
 }

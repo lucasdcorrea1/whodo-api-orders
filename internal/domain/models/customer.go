@@ -2,7 +2,6 @@ package models
 
 import "time"
 
-// Customer representa os dados do cliente.
 type Customer struct {
 	ID                int64     `gorm:"primaryKey;autoIncrement" json:"id"`
 	Active            bool      `json:"active"`
